@@ -1,0 +1,39 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-create-orders-table
+      author: RxZone
+      changes:
+        - createTable:
+            tableName: orders
+            remarks: "İstifadəçilərin verdikləri sifarişləri saxlayır"
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_order_user
+                    references: users(id)
+              - column:
+                  name: total_price
+                  type: DECIMAL(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: ENUM('PENDING', 'CONFIRMED', 'DELIVERED', 'CANCELLED')
+                  defaultValue: PENDING
+              - column:
+                  name: address
+                  type: VARCHAR(500)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP

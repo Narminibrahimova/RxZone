@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-cart-table
+      author: RxZone
+      changes:
+        - createTable:
+            tableName: cart
+            remarks: "İstifadəçinin alış-veriş səbətini saxlayır"
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_cart_user
+                    references: users(id)
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP

@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-create-cart-item-table
+      author: RxZone
+      changes:
+        - createTable:
+            tableName: cart_item
+            remarks:  "Səbətdəki hər bir dərman məlumatını saxlayır"
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: cart_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_cart_item_cart
+                    references: cart(id)
+              - column:
+                  name: medicine_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_cart_item_medicine
+                    references: medicine(id)
+              - column:
+                  name: quantity
+                  type: INT
+                  defaultValue: 1
+                  constraints:
+                    nullable: false

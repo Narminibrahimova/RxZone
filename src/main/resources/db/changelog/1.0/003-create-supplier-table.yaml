@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-supplier-table
+      author: RxZone
+      changes:
+        - createTable:
+            tableName: supplier
+            remarks: "Dərman təchizatçılarının məlumatlarını saxlayır"
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: phone
+                  type: VARCHAR(20)
+              - column:
+                  name: email
+                  type: VARCHAR(255)
+              - column:
+                  name: address
+                  type: VARCHAR(500)
